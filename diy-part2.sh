@@ -45,3 +45,7 @@ if [ -f feeds/helloworld/gn/Makefile ]; then
        cflags.extend(['-O0', '-g'])
 PATCH
 fi
+
+# Fix tuic-client build: upstream v2.1.0 moved sources into crates/tuic-client
+# and no longer uses `#![feature(ip)]`, so the feed's old patch cannot apply.
+rm -f feeds/helloworld/tuic-client/patches/001-Fix-rust-stable-build.patch
